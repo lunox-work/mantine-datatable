@@ -1,6 +1,6 @@
 const { name: PACKAGE_NAME, version: PACKAGE_VERSION } = require('./package.json');
 
-module.exports = async () => {
+const nextConfig = async () => {
   const { downloads } = await fetch('https://api.npmjs.org/downloads/point/last-month/mantine-datatable')
     .then((res) => res.json())
     .catch(() => ({ downloads: 0 }));
@@ -35,3 +35,8 @@ module.exports = async () => {
 
   return config;
 };
+
+module.exports =
+  process.env.NODE_ENV === 'development'
+    ? async (...args) => (await import('vibegarden/next/config')).withVibegarden(nextConfig)(...args)
+    : nextConfig;

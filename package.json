@@ -124,6 +124,7 @@
     "swr": "2.5.1",
     "tsdown": "0.23.10",
     "typescript": "7.0.2",
+    "vibegarden": "^0.6.23",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"
   },

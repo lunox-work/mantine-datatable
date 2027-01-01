@@ -6,6 +6,7 @@ import { ModalsProvider } from '@mantine/modals';
 import { Notifications } from '@mantine/notifications';
 import { ContextMenuProvider } from 'mantine-contextmenu';
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { AppWrapper } from '~/components/AppWrapper';
 import { ShikiCodeHighlightProvider } from '~/components/ShikiCodeHighlightProvider';
 import { ThemeAttributeSetter } from '~/components/ThemeAttributeSetter';
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </ModalsProvider>
           </ShikiCodeHighlightProvider>
         </MantineProvider>
+        {process.env.NODE_ENV === 'development' && <Script src="/vibegarden/bubble.js" strategy="afterInteractive" />}
       </body>
     </html>
   );
